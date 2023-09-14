@@ -3,16 +3,16 @@ LOG OF IDEAS AND DEVELOPMENT
 
 Realizing we're making lots of design decisions without writing them down!
 
-2023-09-10
+2023-09-10 Command "modes"
 ---
 Talked about module divisions across related areas. We're implementing command channels over TCP and UDP, and if each channel is associated with a module, then we'll need 2 modules. In particular, the generic _channelInfo_ / _channelSetup_ commands want to know some specifics, so even if all you're doing is using the channel, you'd have the module too. It raises the question "where would the _setMacAddress_ command live?" - both? a separate "IP/Ether" module?
 
 Anyway, we decided on the following principles about modules and commands:
 - Commands should NOT be multi-modal with respect to fields. We should avoid "if you supply A1, then you can supply B and C, but A2 means you have to supply E and F and not B, but then C is optional, and ...". This way lies madness. The command space has 60K command capacity. Just use it. Commands are cheap.
 - Same with Modules - modules are cheap too, and you can choose to deploy only the commands you want.
-- The _Base_ module-bank (commands from Z00-Zff) beyond the Zscript core is _basic stuff you'd find on an Arduino or PIC_. The more complex areas, such as IP networking and USB should have their own module bank. 
+- The _Base_ module-bank (commands from `Z00`-`Zff`) beyond the Zscript core is _basic stuff you'd find on an Arduino or PIC_. The more complex areas, such as IP networking and USB should have their own module bank. 
 
-2023-08-20
+2023-08-20 3rd party module implementation
 ---
 Talked about 'ranking' module implementations for quality.
 - Diamond: Official Zscript implementation. Is tested as part of the release process.
@@ -23,7 +23,7 @@ Talked about 'ranking' module implementations for quality.
 - Tin: May work in some cases, but has major weaknesses in functionality, in violation of the spec.
 - Paper: Doesn't actually work, but is promising.
 
-2023-08-16
+2023-08-16 General terms and rules
 ---
 A few other interesting discussions/decisions:
 - The word 'port' is not a good fit for all communication protocols. Instead we'll switch to "interface" as a descriptor for physically different subsystems of the same protocol.
@@ -32,7 +32,7 @@ A few other interesting discussions/decisions:
 - Channel setup will have: Notifications (opt-enum, N), and other setting as required
 - String descriptors should be avoided. Instead the machine-readable state should be unambiguous, and the client side should generate the strings (through lookup or dynamic generation). This saves memory, makes coms easier, etc.
 
-2023-08-16
+2023-08-16 Unification of modules
 ---
 Discussed whether UARTs, USB and TCP should be unified at all. Conclusion: NO.
 The philosophy of Zscript should be: Any time two things are distinct, they should live in different modules, even if they act very similarly.
@@ -43,7 +43,7 @@ This gives better flexibility, moves complexity to where it can easily be absorb
 It also removes issues surrounding pointless settings, like setting the baud rate of a TCP serial connection.
 
 
-2023-08-14
+2023-08-14 Optimisation for embedded builds
 ---
 Spent a while optimising for code size on the arduino - got a minimal version (including deleting code which wasn't relevant) down to 8388 bytes, which is larger than `generic-core 2` (at ~7400 bytes), but not too large. To get this in a real version we'll need to add `#ifdef`s to the code.
 More general optimisation guides appear to be:
@@ -52,7 +52,7 @@ More general optimisation guides appear to be:
 - Most other optimisation attempts result in marginal or minimal gains. Virtual functions aren't free, but aren't too bad either.
 
 
-2023-07-20
+2023-07-20 Buffering, notifications and errors
 ---
 Rules on peripheral buffering (and the distinction between receivers/transmitters with and without buffers):
 
@@ -66,15 +66,18 @@ The transmitted data MUST be transmitted in the order it was added to the buffer
 If a command would affect the functioning of the peripheral but either of the read or write buffers have data in them, it MUST NOT run until both are empty. This can either be accomplished by waiting like any other asynchronous command (particularly if the write buffer has data in it), or by failing. 
 A 'force' flag MAY be allowed, which allows the command to take affect despite the current data state of the buffers. 
 
-2023-07
+2023-07 Failure and Error codes swapped
 ---
 Semantic parser (Java version) is done, and we've ported the tokenizer to C++. Interesting decisions along the way include:
-* changing response status meanings (the 'S' field). So far, we've had 0 (success), 0x1-0xf (hard error, stop execution), and 0x10 onwards (command failures, skip to ORELSE ('|') commands). But actually, we have lots of detectable hard error conditions, like syntax errors (eg missing close-quote), resource issues (eg command too long), and command errors (eg required field missing). And yet we've only ever needed a single command-fail value. *Decision*: we've reworked it: 0x1-0xf are command-fails, and 0x10+ are errors. Better.
+* changing response status meanings (the 'S' field). So far, we've had 0 (success), 0x1-0xf (hard error, stop execution), and 0x10 onwards (command failures, skip to ORELSE ('|') commands). But actually, we have lots of detectable hard error conditions, like syntax errors (eg missing close-quote), resource issues (eg command too long), and command errors (eg required field missing). And yet we've only ever needed a single command-fail value. Error statuses are simply more diverse than failure statuses. 
+*Decision*: we've reworked it: 0x1-0xf are command-fails, and 0x10+ are errors. Better.
 
 * We realized that it might be bad not to be able to distinguish command sequences from responses - they both have the same general syntax and structure. *Decision*:  _All_ response-sequences MUST begin with `'!'`. Up to now, only notification (async) responses had them, to identify their source (eg script-space, or interrupt notification). Now, `'!'` really means `'!0'`, implying source `0`, which is the synchronous response source.
 
-2023-07-14
+2023-07-14 Boolean fields
 ---
+(Resolved 2023-08-16)
+
 Working on what _required_ and _not required_ means for boolean fields. Decided to distinguish three types of boolean-like values: `flags`, `booleans` and `tri-states`. 
 - A `flag` is either not present or present. 
 - A `boolean` is either zero (false) or non-zero (true)
@@ -82,16 +85,12 @@ Working on what _required_ and _not required_ means for boolean fields. Decided 
 
 This is annoying, because if fields `A`,`B`,`C` are flag,boolean,tri-state respectively, then these are all false: `BC` and these are all true: `AB1C1` - that is, a _flag_ when set looks like a _boolean_ false.
 
-2023-07
----
-Swapped meaning of Status `0x1`-`0xf` and `0x10`+ so that `0x10`+ indicate errors, and `0x1`-`0xf` indicate failures. This is because error statuses are more diverse than failure statuses.
-
-2023-06
+2023-06 RingBuffer progress
 ---
 Lots of progress with Java RingBuffer pilot. Much simplified tokenizing, but still got the complicated sequence-level semantic analyzer to go.
 
 
-2023-04-09
+2023-04-09 RingBuffer tokenizer
 ---
 Situation: we've been thinking about slots and parsing and general complexity of the parse system, realized that separating Zcode tokenizing from semantic parsing makes all components far simpler, and means that we don't need separate stores for the BigField, other Fields, etc. 
 
