@@ -3,6 +3,10 @@ LOG OF IDEAS AND DEVELOPMENT
 
 Realizing we're making lots of design decisions without writing them down!
 
+2023-09-14 Notifications
+---
+Previously notifications have been slightly secondary, and have played a role as more of an "alert" than of actual data transfer, however, to facilitate smooth use of protocols like UARTs, UDP and TCP, where data can be received without prompt, we are considering allowing notifications with more flexible content, and allowing modules to support multiple levels of notifications.
+
 2023-09-10 Command "modes"
 ---
 Talked about module divisions across related areas. We're implementing command channels over TCP and UDP, and if each channel is associated with a module, then we'll need 2 modules. In particular, the generic _channelInfo_ / _channelSetup_ commands want to know some specifics, so even if all you're doing is using the channel, you'd have the module too. It raises the question "where would the _setMacAddress_ command live?" - both? a separate "IP/Ether" module?
