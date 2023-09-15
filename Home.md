@@ -26,8 +26,8 @@ Zscript ("zed-script", and formerly Zcode) is a simple text-based command/respon
 * Client libraries, in Java (and Python, to come) - generated from declarative modules.
 
         commPortConnection.send(PinsModule.digitalWrite()
-            .pin(4)
-            .value(1)
+            .setPin(4)
+            .setValue(1)
             .build());
 
 * Embedded scripting - Zscript programs can be compiled in or loaded onto the device dynamically, to run in the background or in response to triggers.
