@@ -1,0 +1,5 @@
+* For a given Zscript command sequence, there exists N such that no graphing can have less than N lanes and there exists a path through it with exactly N failures, and no path through it has more than N+B failures, where B is the number of success driven merges the path undergoes (i.e. how many close-parens it goes through in a success state, having previously failed). There exists a path with B = 0 and N failures.
+* For any valid graphing of any command sequence, if a lane P is to the right of another lane Q and a command C exists on Q, then there exists a path from C to P, and one such path is composed of only failures. There are no commands on P above C.
+* For any valid graphing of any command sequence, if a lane P splits off from a lane Q, and rejoins (via a ')') at some later point, then a path composed only of successful commands must reach that rejoin.
+* For any valid graphing of any command sequence, a lane P can only interact with the lanes directly adjacent to it
+* For any valid graphing of any command sequence, there is exactly one last command, and every command has a path to it.
