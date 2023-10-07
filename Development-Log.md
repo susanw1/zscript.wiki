@@ -3,6 +3,11 @@ LOG OF IDEAS AND DEVELOPMENT
 
 Realizing we're making lots of design decisions without writing them down!
 
+2023-10-7 Nodes and devices
+---
+The decision has been made that Zscript libraries will always function with a root node, through which all communication flows. This node may be a local node, allowing multiple external connections to be made.
+It has also been decided that the tree of Zscript receivers will be a tree of nodes, where each node can have a device. The node represents the connectivity, where the device represents the capabilities. The connectors and modules live with the device, but the connections are active on the node.
+
 2023-09-14 Notifications
 ---
 Previously notifications have been slightly secondary, and have played a role as more of an "alert" than of actual data transfer, however, to facilitate smooth use of protocols like UARTs, UDP and TCP, where data can be received without prompt, we are considering allowing notifications with more flexible content, and allowing modules to support multiple levels of notifications.
