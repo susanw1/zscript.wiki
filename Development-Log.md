@@ -3,6 +3,34 @@ LOG OF IDEAS AND DEVELOPMENT
 
 Realizing we're making lots of design decisions without writing them down!
 
+
+
+2023-11-29 Modules and includes
+---
+Much debate has occurred over the way we'll organize the huge range of ARM's (and ESP32's etc.) which we're planning to support.
+The issue is that large numbers of them share a lot of peripherals, and we don't want to have to make thousands of different versions of the same I2C implementation.
+To resolve this, we've decided on having the ZLL low-level system, which is our own HAL, alongside any other HALs. To avoid common issues in HALs, we're using the following principles:
+1. There should be no attempt to `#include` the right peripheral code based on the device.
+1. Peripheral code will not `#include` from other peripherals
+1. Code using a peripheral will not `#include` anything related to the peripheral
+1. If code has a dependency on a particular peripheral, it will `#error` if it doesn't have access.
+1. `#define` switches will be minimized - instead, different configuration include files will be given (so multiple versions of I2cModule.hpp)
+1. Files will not use `#include` unless they only contain `#include` statements (or will almost never do so)
+1. When navigating the directory structure, the first `.hpp` files reached will be those which can included by user code, and will `#include` all other files in an appropriate order.
+1. No other `.hpp` files will be intended for user code to include without replacing the configuration `.hpp`.
+1. All `#include` statements will use global resolution (so `<>` instead of `""`), so the file with the `#include` will be position independent
+1. The user is encouraged to take copies of the configuration `.hpp` files, and edit them for their own use. This gives far greater flexibility.
+1. All peripheral usage will be specified by the user `#include` statements, as will all module code.
+1. The user should have a single file (e.g. `ZscriptFullInclude.hpp`) which resolves all the includes from the peripherals and modules. A template for this may be auto-generated based on device description.
+1. If there is automatic device-based resolution of this kind of thing, it should all happen in one file. 
+
+This should make weird configurations far easier, and encourage user customization.
+It should also make the include tree easier to navigate, allow for easier support of new devices, and produce readable code, even with compile time configuration.
+It should also prevent weird #include issues, as the include statements are so restricted.
+
+
+
+
 2023-10-7 Nodes and devices
 ---
 The decision has been made that Zscript libraries will always function with a root node, through which all communication flows. This node may be a local node, allowing multiple external connections to be made.
