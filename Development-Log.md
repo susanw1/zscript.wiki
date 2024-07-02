@@ -3,7 +3,9 @@ LOG OF IDEAS AND DEVELOPMENT
 
 Realizing we're making lots of design decisions without writing them down!
 
+2024-07-01 Reactivated!
 
+It's been a few months since we touched Zscript. @More-Wrong is no longer participating full time, and there have been house moves and other priorities. A big reason why things stopped was because the module system was overwhelming, and wasn't really working - we have a couple of branches with a huge amount of work that can't easilybe merged, and we need to get it back to life. I want to break it down into smaller bites.
 
 2023-11-29 Modules and includes
 ---
