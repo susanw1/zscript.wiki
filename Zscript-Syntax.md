@@ -36,7 +36,7 @@ So in the (hypothetical) command sequence `Z1 & Z2 & Z3 | Z4 & Z5`,
 
 This mechanism all allows for commands to be executed as a dependency sequence where later commands only run when earlier ones succeeded; it also allows for conditional and alternative flows. The structure of a response sequence, with its `'&'` and `'|'` chars, always mirrors the sequence it executed (minus the parts it didn't) so you can deterministically match responses to commands.
 
-An ANTLR definition of commands and responses is included with the project: susanw1/zscript/tree/master/model/language-definition
+An ANTLR definition of commands and responses is included with the project: [susanw1/zscript/tree/master/model/language-definition](https://github.com/susanw1/zscript/tree/master/model/language-definition)
 
 Zscript Command Definition
 ---
