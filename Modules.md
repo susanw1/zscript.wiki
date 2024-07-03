@@ -25,24 +25,25 @@ Generally useful and well-designed user-defined modules might be sanctified to b
 
 A given Zscript-enabled device should provide the collection of modules that perform the tasks it need to do. It is possible to exclude unwanted modules in order to minimize the code/memory overhead.
 
-##### Capabilities 
+##### 'Capabilities' Command
 
 By convention, command 0 in each module exposes module-specific "capabilities" - how many ports, which commands are supported, how big the buffers are, version info etc. 
 
 The module number assignments provisionally look like this:
 
-|| Module Number || Name || Purpose ||
-| 000 | Core | Basic Zscript management - the only module usable before activation |
-| 001 | Outer Core | Basic management only required after activation |
-| 002 | Zscript | Install and execute scripted Zscript |
-| 003 | Pins | Low-level digital and analog IO |
-| 004 | ... | | 
-| 005 | Serial | Serial line read/write and notifications |
-| 006 | SPI | SPI read and write |
-| 007 | I2C | Read/write as an I2C master |
-| 008-00e | Future standard modules |
-| 00f | User | User-defined module |
-| 01x-0ex | Future standard modules |
-| 0fx | User | More user-defined modules |
-| 1xx-exx | Future standard modules |
-| fxx | User | Even more user-defined modules |
+Module Number | Name | Purpose
+--- | --- | --- 
+000 | Core | Basic Zscript management - the only module usable before activation
+001 | Outer Core | Basic management only required after activation 
+002 | Zscript | Install and execute scripted Zscript 
+003 | Pins | Low-level digital and analog IO 
+004 | ... | 
+005 | Serial | Serial line read/write and notifications 
+006 | SPI | SPI read and write 
+007 | I2C | Read/write as an I2C master 
+008-00e | Reserved | Future standard modules 
+00f | User | User-defined module 
+01x-0ex | Reserved | Future standard modules 
+0fx | User | More user-defined modules 
+1xx-exx | Reserved | Future standard modules 
+fxx | User | Even more user-defined modules 
