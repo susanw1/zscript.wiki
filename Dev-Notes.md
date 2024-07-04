@@ -10,3 +10,5 @@ When pulling in large templated libraries, ensure that only one cpp file include
 
 2021 - USB Helpful Links
 ---
+https://www.kernel.org/doc/html/latest/driver-api/usb/error-codes.html
+https://docs.kernel.org/usb/usbmon.html
