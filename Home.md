@@ -48,6 +48,21 @@ Zscript ("zed-script", and formerly Zcode) is a simple text-based command/respon
 
 ***
 
+##### Purpose
+
+Zscript makes it really easy to try out your hardware, and then control it from another computer. This helps with:
+
+* _Interactive experimentation and prototyping_:
+    - you can try out talking over buses or reading/setting pins while you get everything right.
+
+* _Service-based approach_:
+    - define custom operations as commands in user-defined modules, and treat them as hardware services invoked by a command system. It's RPC for hardware.
+
+* _Testing_:
+    - you can capture command sequences as scripted tests, and run them for conformance / regression testing.
+
+
+
 ### Further resources
 
 * [[Development log|Development-Log]]
