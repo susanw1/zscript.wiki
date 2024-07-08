@@ -1,6 +1,3 @@
-Glossary of Concepts
-===
-
 This is a quick look-up guide to help with understanding Zscript terms and concepts.
 
 ##### Channel
