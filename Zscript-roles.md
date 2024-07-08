@@ -1,4 +1,4 @@
-Who is this for?
+Who is Zscript for?
 ===
 
 We anticipate that the developers interacting with Zscript will fall into one or more of these general roles. As we've been designing and developing it, we have tried to focus on who has responsibility for what, in order that the right people have power to do the things they need to do.
