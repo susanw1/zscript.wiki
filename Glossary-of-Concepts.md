@@ -9,7 +9,7 @@ Channels can be Ordered (such as a serial line or TCP) or Unordered (such as UDP
 
 ##### Activation
 
-After a Zscript-enabled device is switched on, a Channel will only execute commands in the Core module (`Z0`-`Zf`). One of those commands is the `ACTIVATE` command (`Z2`), which enables all commands to be executable. This mechanism means that if the device is unexpectedly reset, then an upstream system that is sending commands will become aware and can take remedial action, rather than just continuing to send commands with the device in an unknown state. Activation is part of a channel - if there are multiple comms channels, they each need to be activated.
+After a Zscript-enabled device is switched on, a Channel will only execute commands in the Core module (`Z0`-`Zf`). One of those commands is the `ACTIVATE` command (`Z2`), which enables all commands to be executable. This mechanism means that if the device is unexpectedly reset, then an upstream system that is sending commands will start getting `NOT_ACTIVATED` errors, and so can take remedial action, rather than just continuing to send commands with the device in an unknown state. Activation is part of a channel - if there are multiple comms channels, they each need to be activated.
 
 ##### Addressing
 
@@ -34,8 +34,8 @@ The `'!'` response marker's value is normally zero, meaning it's a simple synchr
 The response status is the `S` field in a response. It has the following significant values.
 
 * `S0` (or just `S`) indicates success (like "true"), so the next `'&'` command will be executed.
-* `S10`-`Sffff` indicates a failure (like 'false'), and execution will skip to the next `'|'` command.
-* `S1`-`Sf` indicates a fatal error condition, and the sequence aborted.
+* `S1`-`Sf` indicates a failure (like 'false'), and execution will skip to the next `'|'` command.
+* `S10`-`Sffff` indicates a fatal error condition, and the sequence will be aborted.
 
 ##### Locking
 
