@@ -2,7 +2,7 @@ This is a quick look-up guide to help with understanding Zscript terms and conce
 
 ##### Channel
 
-A channel is a place where Zscript commands come from, to feed into a Zscript executor. The responses are typically fed back up the channel to the original sender. Usually, a channel would be implemented over a communications interface and would be provided as an optional part of a module relating to that interface. Some channels are not associated with communication, such as a Zscript channel, which will only send responses as notifications. 
+A channel is the part of a Zscript receiver that can produce Zscript commands, to be fed into a Zscript executor. The responses are typically fed back through the channel to the original sender. Usually, a channel is implemented over a communications interface and would be provided as an optional part of a module relating to that interface. Some channels are not associated with communication, such as a ScriptSpace channel, which will only send responses as notifications. 
 
 Channels can be Ordered (such as a serial line or TCP) or Unordered (such as UDP). If you use an unordered channel, and you pipeline the command sequences (ie you don't wait for responses between sends) the commands will be executed in the order they are received, and the responses may arrive back in yet another order. 
 
@@ -47,7 +47,9 @@ By specifying locks, you can say "actually I only care about these locks", which
 
 ##### Modules
 
-A module is a group of up to 16 Zscript commands with their low-level implementation. If a command has the Z command number 1a46, then it is command '6' in module 1a4. Modules can also provide a command/response channel, and can register an address forwarder. The embedded dev chooses which modules are available in a given firmware.
+A module is a piece of software that groups up to 16 Zscript commands with their low-level implementation to provide some service. As well as commands, a module may provide a command/response Channel, an Addressing forwarding capability, and Notifications. The embedded developer chooses which modules are included in a given firmware.
+
+Every module has a 12-bit module number which is unique to a given Zscript-enabled device, and which is used as the prefix to the commands. That is, if module _1a4_ has a command number _'6'_, then the `Z` field looks like `Z1a46`. 
 
 ##### Capabilities
 
@@ -65,3 +67,7 @@ A new module should be described by a definition file in the Zscript Model. This
 ##### Zscript Client Library
 
 A client library is some software that allows a connection to be made to a Zscript-enabled device over some channel, so that commands may be sent and responses processed. A minimal client will just make a connection, and send and receive raw Zscript text. A more full-featured one has message-builders, a means of cataloguing downstream devices, notification call-backs and diagnostics.
+
+##### Zscript Scriptspace
+
+Scriptspace is a local store of Zscript commands stored in a receiver's memory. This could be a string of bytes persistently stored on device, or an area of memory which can be written to by a client. Commands for storing and executing scriptspace are provided in module _0002_. 
