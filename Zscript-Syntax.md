@@ -84,9 +84,9 @@ If a command sequence begins with `'@'`, then it is not executed on this device 
 
 ```
 Sent> @7.1 Z32 P3 V1
-Rcvd> !@7.1 S0
-Sent> @7.1@5.0.61Z32P3V1
-Rcvd> !@7.1@5.0.61S
+Rcvd> @7.1 !S0
+Sent> @7.1@5.0.61 Z32P3V1
+Rcvd> @7.1@5.0.61 !S
 ```
 An address is a `'.'`-separated sequence of (2-byte) numbers representing a (hierarchical) address which is passed to an address dispatcher, which maps it to a downstream device and sends the Zscript characters following the address over to it.  When a response comes back, the address is re-inserted and passed back upstream. Addresses can be nested, so sub-sub-devices can be addressed too.
 
@@ -110,7 +110,7 @@ In a command sequence, if a `'_'` is specified with a value, then it will be ech
 
 ```
 Sent> @7.1 %4 _56 Z32 P3 V1
-Rcvd> !@7.1 _56 S0
+Rcvd> @7.1 _56 !S0
 ```
 
 This is particularly useful if you are "pipelining" commands, that is, sending them in one after another without waiting for responses.
