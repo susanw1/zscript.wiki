@@ -36,11 +36,11 @@ Zscript ("zed-script", and formerly Zcode) is a simple text-based command/respon
 
 * Small, efficient and configurable - you can remove features and modules so you don't pay for what you don't use.
 
-* Device addressing - Zscript commands can be tunnelled from one device to another over serial, I2C etc.
+* Device addressing - Zscript commands can be tunneled from one device to another over serial, I2C etc to form a device-tree:
  
         # Send echo command to device using I2C (module 5) bus 1 address 0x62, and receive response.
         @5.1.62 Z1 A2
-        !@5.1.62 A2 S
+        @5.1.62 ! A2 S
 
 * Portable - implemented on ARMs and Arduinos, with PICs to come soon.
 
